@@ -9,7 +9,7 @@ authorized to assess (the model card says the same).
 
 The engine's `llama` Metal family gains Qwen2 checkpoints with this recipe (q, k and v biases and static YaRN at
 Hugging Face's rounding points): branch `llama-qwen2` on
-[BobClawblaw/TensorFold](https://github.com/BobClawblaw/TensorFold/tree/llama-qwen2), pinned in `recipe.toml`, on
+[cantkow/TensorFold](https://github.com/cantkow/TensorFold/tree/llama-qwen2), pinned in `recipe.toml`, on
 its way to [ashhart/TensorFold](https://github.com/ashhart/TensorFold) as a pull request.
 
 ## Quick start
@@ -18,7 +18,7 @@ Needs an M5 Mac with the weights' 15 GiB plus a stream's caches free (the M5's t
 name), Python 3.11+, git, `hf` and [Zig 0.17.0](https://ziglang.org/download/).
 
 ```bash
-git clone https://github.com/BobClawblaw/TensorFold ~/github/TensorFold
+git clone https://github.com/cantkow/TensorFold ~/github/TensorFold
 hf download iBimo-o/Bimo-7B-CyberAgent --revision 9c1954d83d1768720912a8ebdff5db1fdcfb4f87 --local-dir ~/models/Bimo-7B-CyberAgent
 cp local.example.toml local.toml      # then set zig (and paths, if yours differ)
 python3 -m mac build                  # the pinned engine and libtfgrammar, under ~/.cache/bimo-7b-cyberagent
@@ -107,7 +107,7 @@ pinned 4cc353f0 adds that commit's engine doc and changes no code.
 
 ## Measured
 
-Through [recipe-harness](https://github.com/BobClawblaw/recipe-harness) (target `bimo-7b-m5`; the qwen Spark
+Through [recipe-harness](https://recipes.c21r.com) (target `bimo-7b-m5`; the qwen Spark
 recipe's ruler), greedy, 256-token replies, engine 7662e079, copy drafts off, no other model loaded; the raw results
 are in `evidence/`.
 
